@@ -1,19 +1,14 @@
-# SportPulse
+# SportPulse / Sport news
 
-Telegram sports news Mini App. React/TypeScript frontend (Netlify), Node/Express backend and webhook bot (Render), PostgreSQL (Neon).
+A standalone sports feature reader with 18 original evergreen articles across eight sports. The website shuffles stories, supports search and category filters, and stores bookmarks on the device. No live scores, news API, database, fake headlines or current-event claims. Telegram bot reads the same local content directly in chat.
 
-## Setup
+## Netlify
+GitHub main branch; build npm run build; publish dist. No environment variables required. URL https://sportpulse-qofj.netlify.app.
 
-- Node 22. Run npm install, npm test, npm run build.
-- Copy .env.example to .env locally; never commit secrets. Run npm run migrate then npm run server and npm run dev.
-- In demo mode without DB, news is explicitly labeled demo, scores are never fabricated.
-- In production set DATABASE_URL, BOT_TOKEN, BOT_USERNAME, WEB_APP_URL, PUBLIC_API_URL, TELEGRAM_WEBHOOK_SECRET, ADMIN_TELEGRAM_IDS and FOOTBALL_API_KEY. Configure RSS_ALLOWED_HOSTS only for authorized publishers; then add their feeds inside the admin screen. Summary/image rights are separate opt-ins.
-- Render: Node 22, build npm install, start npm run migrate && npm start, health endpoint /api/health. Set DEMO_MODE=false after credentials are configured.
-- Netlify: connect THIS GitHub repo, build npm run build, publish dist, set VITE_API_URL to Render HTTPS origin. Redeploy after changing build-time environment.
-- Set WEB_APP_URL to Netlify HTTPS origin and PUBLIC_API_URL to Render origin. Redeploy Render to register webhook and menu button.
-- BotFather: configure Main Mini App using Netlify HTTPS URL, upload genuine bot profile icon (public/logo.svg can be rendered to PNG), test /start and Launch App. Direct URL https://t.me/YOUR_BOT_USERNAME?startapp.
-- Never use demo content for advertising. Live scores depend on API-Football plan/coverage; non-football sports currently news categories only. The bot requires an actual bot token and a configured Main Mini App. Free hosting may sleep.
+## Render background worker
+Create a Background Worker in My Workspace from drewproject64-tech/sportnews, main, Node runtime. Build npm install && npm test, start npm run worker. Worker plan starter (paid; review current pricing). Set BOT_TOKEN privately, BOT_USERNAME=Pulsesport_news_bot and WEB_APP_URL=https://sportpulse-qofj.netlify.app. Node 22. The worker uses long polling and deletes its old webhook at startup. Run only one polling worker with this token. No database, API key, webhook secret or public backend URL needed. The existing sportpulse-api web service is only a compatibility health server after this change, not a bot; it can be suspended manually once the worker is running.
 
-## Remaining verification
+Bot profile name Sport news, about, description, commands and chat menu are configured automatically when the worker authenticates. Set the profile photo and Main Mini App URL separately in BotFather. Rotate any token previously shared. Direct app link https://t.me/Pulsesport_news_bot?startapp. Telegram Ads approval is not guaranteed; use truthful advertising for the actual app.
 
-Run CI and browser/Telegram integration tests after installing dependencies and providing credentials. Automated sports-triggered notifications, multilingual translations, full match persistence and full publisher licensing verification are not complete. Manual opt-in broadcasts are implemented. No betting promotions.
+## Tests
+npm install; npm test; npm run build. Older sports/auth modules and database schema are retained but not used by this app.

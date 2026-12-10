@@ -1,7 +1,6 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {appUrl,welcomeKeyboard,botReply} from '../server/bot-ui.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {appUrl,welcomeKeyboard,botReply,callbackReply,stories,about,description} from '../server/bot-ui.mjs';
 const base='https://example.com/';
-test('primary button launches native Mini App, with two shortcuts',()=>{const k=welcomeKeyboard(base).inline_keyboard;assert.equal(k.length,2);assert.equal(k[0][0].text,'Launch SportPulse');assert.equal(k[0][0].web_app.url,base);assert.equal(k[1].length,2);assert.equal(k[1][1].web_app.url,base+'?tab=matches');});
-test('commands link to the appropriate Mini App tab',()=>{for(const [cmd,tab] of [['/news','home'],['/matches','matches'],['/settings','profile'],['/help','home']]){const k=botReply(cmd,base).reply_markup.inline_keyboard;assert.equal(k.length,1);assert.equal(k[0][0].web_app.url,appUrl(base,tab));}assert.equal(botReply('/other',base),null);});
-test('insecure or credential-bearing launch URLs rejected',()=>{assert.throws(()=>appUrl('http://localhost:5173'));assert.throws(()=>appUrl('https://user:password@example.com'));});
+test('three main buttons with native web app and two callback actions',()=>{const k=welcomeKeyboard(base).inline_keyboard;assert.equal(k.flat().length,3);assert.equal(k[0][0].web_app.url,base);assert.equal(k[1][0].callback_data,'story');assert.equal(k[1][1].callback_data,'sports');});
+test('stories and categories work directly in bot',()=>{assert.ok(botReply('/random',base).text.length>100);assert.equal(callbackReply('sports',base).reply_markup.inline_keyboard.flat().filter(x=>x.callback_data).length,8);assert.match(callbackReply('cat:football',base).text,/^Football/);assert.equal(callbackReply('cat:unknown',base),null);});
+test('profile fields fit Telegram limits and content exists',()=>{assert.ok(about.length<=120);assert.ok(description.length<=512);assert.equal(stories.length,18);assert.equal(new Set(stories.map(s=>s.id)).size,18);assert.ok(stories.every(s=>s.body.length===2));});
+test('secure links and story deep links',()=>{assert.throws(()=>appUrl('http://localhost:5173'));assert.throws(()=>appUrl('https://user:password@example.com'));assert.equal(appUrl(base,'home','story-1'),base+'?story=story-1');});

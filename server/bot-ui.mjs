@@ -1,25 +1,12 @@
-// Keep all bot navigation inside the same Telegram Mini App.
-export function appUrl(base,tab='home') {
-  const url=new URL(base);
-  if(url.protocol!=='https:'||url.username||url.password) throw new Error('WEB_APP_URL must be a public HTTPS URL');
-  url.searchParams.delete('tab');
-  if(tab!=='home')url.searchParams.set('tab',tab);
-  return url.href;
-}
-export function launchButton(base,tab='home',text='Launch SportPulse'){
-  return {text,web_app:{url:appUrl(base,tab)}};
-}
-export function welcomeKeyboard(base){
-  return {inline_keyboard:[[launchButton(base)],[launchButton(base,'home','Latest News'),launchButton(base,'matches','Match Updates')]]};
-}
-export function botReply(command,base){
-  const single=(tab,text)=>({inline_keyboard:[[launchButton(base,tab,text)]]});
-  switch(command){
-    case '/start':return {text:'Welcome to SportPulse!\n\nYour sports news, scores and fixtures — all in one place. Tap below to get started.',reply_markup:welcomeKeyboard(base)};
-    case '/help':return {text:'Open SportPulse to read sports news, check matches and manage your preferences. To stop notifications, use /unsubscribe.',reply_markup:single('home','Launch SportPulse')};
-    case '/news':return {text:'Explore the latest sports headlines.',reply_markup:single('home','Open Latest News')};
-    case '/matches':return {text:'Check available scores, fixtures and results.',reply_markup:single('matches','Open Match Center')};
-    case '/settings':return {text:'Manage your preferences and notifications.',reply_markup:single('profile','Open Settings')};
-    default:return null;
-  }
-}
+import {readFileSync} from 'node:fs';
+export const stories=JSON.parse(readFileSync(new URL('../shared/articles.json',import.meta.url),'utf8'));
+export const about='Read sports features, tactics and insights. Explore stories and save favorites in the SportPulse Mini App.';
+export const description='Sport news is your sports reading companion. Explore original features on football, basketball, tennis, motorsport, cricket, athletics, volleyball and rugby. Read a random story directly in the bot or launch SportPulse to browse sports, search articles and save favorites. Content is evergreen, not live news or scores.';
+const names={football:'Football',basketball:'Basketball',tennis:'Tennis',motorsport:'Motorsport',cricket:'Cricket',athletics:'Athletics',volleyball:'Volleyball',rugby:'Rugby'};
+export function appUrl(base,tab='home',story=null){const u=new URL(base);if(u.protocol!=='https:'||u.username||u.password)throw Error('WEB_APP_URL must be a public HTTPS URL');u.searchParams.delete('tab');u.searchParams.delete('story');if(tab!=='home')u.searchParams.set('tab',tab);if(story)u.searchParams.set('story',story);return u.href;}
+export function launchButton(base,tab='home',text='Launch App',story=null){return {text,web_app:{url:appUrl(base,tab,story)}};}
+export function welcomeKeyboard(base){return {inline_keyboard:[[launchButton(base)],[{text:'Random Story',callback_data:'story'},{text:'Explore Sports',callback_data:'sports'}]]};}
+export function randomStory(base,category){const list=category?stories.filter(s=>s.category===category):stories;if(!list.length)return sportsMenu(base);const s=list[Math.floor(Math.random()*list.length)];return {text:names[s.category]+' · Sports feature\n\n'+s.title+'\n\n'+s.body.join('\n\n'),reply_markup:{inline_keyboard:[[launchButton(base,'home','Read in Mini App',s.id)],[{text:'Another Story',callback_data:category?'cat:'+category:'story'},{text:'Explore Sports',callback_data:'sports'}]]}};}
+export function sportsMenu(base){const entries=Object.entries(names);const keyboard=[];for(let i=0;i<entries.length;i+=2)keyboard.push(entries.slice(i,i+2).map(([id,name])=>({text:name,callback_data:'cat:'+id})));keyboard.push([launchButton(base,'explore','Explore in Mini App')]);return {text:'Choose a sport to read an original feature directly in this chat.',reply_markup:{inline_keyboard:keyboard}};}
+export function botReply(command,base){switch(command){case '/start':return {text:'Welcome to Sport news! 🏆\n\nExplore original sports features, tactics and insights. Read a random story here or launch SportPulse to search and save your favorites.',reply_markup:welcomeKeyboard(base)};case '/news':case '/random':return randomStory(base);case '/sports':return sportsMenu(base);case '/help':return {text:'Use /start to open the menu, /random to read a story, or /sports to browse topics. Stories are evergreen features, not live news or scores.',reply_markup:welcomeKeyboard(base)};default:return null;}}
+export function callbackReply(data,base){if(data==='story')return randomStory(base);if(data==='sports')return sportsMenu(base);if(data.startsWith('cat:')&&Object.hasOwn(names,data.slice(4)))return randomStory(base,data.slice(4));return null;}

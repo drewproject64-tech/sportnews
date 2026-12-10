@@ -1,0 +1,182 @@
+[
+  {
+    "id": "story-1",
+    "category": "football",
+    "title": "Why pressing changes a football match",
+    "body": [
+      "Pressing is a coordinated attempt to win the ball back, not simply running after it. A team may use a backward pass or a poor first touch as the signal for several players to close passing lanes.",
+      "Watch the players who are not nearest the ball. Their positioning often determines whether the pressure forces a turnover or leaves space for the opponent."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-2",
+    "category": "football",
+    "title": "The role of the modern full-back",
+    "body": [
+      "Full-backs traditionally protect the wide areas of the pitch. In many modern systems they also overlap wingers, provide width or move inside to help midfielders circulate possession.",
+      "A full-back must balance attacking support with recovery runs. When one advances, another defender may need to cover the space left behind."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-3",
+    "category": "football",
+    "title": "How a team builds from the back",
+    "body": [
+      "Building from the back involves using defenders and the goalkeeper to create safe passing options. The aim is to move the ball beyond the opponent's first line of pressure.",
+      "Fans can look for midfielders dropping into open spaces, defenders spreading wide and players receiving on the half-turn. A long pass can still be the right choice when pressure is intense."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-4",
+    "category": "football",
+    "title": "The story behind a penalty shootout",
+    "body": [
+      "A penalty shootout separates teams in certain knockout matches when the required period of play finishes level. Each team initially takes five kicks unless a winner is decided earlier; if still tied, kicks continue in pairs.",
+      "The outcome combines technique, composure and goalkeeping. A shootout is distinct from the goals scored during the match itself."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-5",
+    "category": "basketball",
+    "title": "The pick-and-roll explained",
+    "body": [
+      "A pick-and-roll starts when a player sets a legal screen for the ball handler and then moves toward the basket. The screen can give the ball handler room to drive, shoot or pass.",
+      "Defenders may switch assignments, drop back or trap the ball. The next decision depends on how the defense responds, which makes this simple play so adaptable."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-6",
+    "category": "basketball",
+    "title": "Why spacing matters on the court",
+    "body": [
+      "Good spacing gives teammates room to drive, pass and shoot. Players positioned around the perimeter can pull defenders away from the basket.",
+      "Spacing is more than standing far apart: cutting at the right moment and relocating after a pass can create new openings without crowding a teammate."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-7",
+    "category": "basketball",
+    "title": "Rebounding is a team skill",
+    "body": [
+      "Rebounding starts before the ball touches the rim. Defenders establish position and box out opponents, while teammates anticipate the direction of the missed shot.",
+      "An offensive rebound creates another chance to score. A defensive rebound can begin a fast break, so securing possession matters even for players who rarely shoot."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-8",
+    "category": "tennis",
+    "title": "Why the serve starts the point",
+    "body": [
+      "A strong serve is valuable because it puts the server in control of the first shot. Placement, spin and consistency can matter as much as outright speed.",
+      "Watch how a player follows the serve: some look to strike the next ball aggressively, while others build the rally patiently."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-9",
+    "category": "tennis",
+    "title": "Understanding clay and grass courts",
+    "body": [
+      "Clay generally produces a higher bounce and allows players to slide, while grass tends to reward quick reactions and lower ball trajectories. Conditions, maintenance and weather also influence how a court plays.",
+      "Players adjust their footwork, return position and shot selection to suit the surface rather than relying on a single strategy."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-10",
+    "category": "tennis",
+    "title": "What makes a good doubles team",
+    "body": [
+      "Doubles tennis rewards communication and coordinated movement. Partners cover the court together, with one often positioned closer to the net to intercept a return.",
+      "A successful pair considers angles, serve placement and which player will cover the middle. Clear signals help prevent both players chasing the same ball."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-11",
+    "category": "motorsport",
+    "title": "Why pit stops matter in motor racing",
+    "body": [
+      "A pit stop allows a team to change tyres or make permitted adjustments. The decision is strategic: a fresh tyre may improve pace, but stopping costs time on the track.",
+      "Race teams compare tyre wear, traffic and possible safety-car periods. Choosing when to stop can be as important as the speed of the stop itself."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-12",
+    "category": "motorsport",
+    "title": "How racing drivers manage their tyres",
+    "body": [
+      "Tyres work best within an appropriate temperature range. Heavy sliding, sudden braking and aggressive acceleration can increase wear and reduce grip.",
+      "A driver may change the racing line or adjust the pace to protect tyres. Smooth driving can help preserve performance over a longer stint."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-13",
+    "category": "cricket",
+    "title": "The difference between Test and T20 cricket",
+    "body": [
+      "Test cricket can last up to five days and allows two innings per side. T20 gives each team a maximum of 20 overs in its innings, subject to interruptions and match rules.",
+      "The longer format rewards patience and endurance, while T20 places greater emphasis on scoring quickly and responding to a limited number of deliveries."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-14",
+    "category": "cricket",
+    "title": "Why field placement shapes an innings",
+    "body": [
+      "A cricket captain positions fielders to restrict scoring and create opportunities for dismissals. A bowler's line and length often reflect the planned field.",
+      "An attacking field may place catchers close to the batter, while a defensive arrangement can protect boundaries. The balance changes throughout an innings."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-15",
+    "category": "athletics",
+    "title": "How relay teams exchange the baton",
+    "body": [
+      "Relay racing combines individual speed with teamwork. In events such as the 4 × 100 metres, runners practice passing the baton while moving through the designated exchange zone.",
+      "Timing and communication are crucial. A clean exchange helps the receiving runner maintain momentum and reduces the risk of a dropped baton or invalid exchange."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-16",
+    "category": "athletics",
+    "title": "What makes middle-distance racing tactical",
+    "body": [
+      "Middle-distance races require both speed and endurance. Runners must decide when to conserve energy, challenge for position or increase their pace.",
+      "Watching the pack reveals how athletes avoid getting boxed in and respond to surges. A well-timed finishing effort can change the outcome."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-17",
+    "category": "volleyball",
+    "title": "The purpose of the libero",
+    "body": [
+      "A libero is a specialist defensive player who wears a contrasting jersey and primarily handles reception and back-row defense. The role has specific restrictions under the applicable rules.",
+      "A good libero reads the opponent's attack, communicates with teammates and delivers controlled first contacts that help the setter organize the next play."
+    ],
+    "kind": "Sports feature"
+  },
+  {
+    "id": "story-18",
+    "category": "rugby",
+    "title": "Why territory matters in rugby",
+    "body": [
+      "Teams can use running, passing and tactical kicking to gain territory. Field position affects which attacking options are available and how much pressure the defense faces.",
+      "A kick is not always a surrender of possession: it may force an opponent to retreat or create a contest for the ball. Good support and communication remain essential."
+    ],
+    "kind": "Sports feature"
+  }
+]
