@@ -12,3 +12,6 @@ Bot profile name Sport news, about, description, commands and chat menu are conf
 
 ## Tests
 npm install; npm test; npm run build. Older sports/auth modules and database schema are retained but not used by this app.
+
+## Direct Mini App launch
+Enable the Main Mini App in BotFather with the Netlify URL. The worker logs the Telegram getMe has_main_web_app flag at startup. Direct link: https://t.me/Pulsesport_news_bot?startapp=home&mode=fullscreen . No /start needed. The website shows a transparent Open in Telegram landing screen outside Mini App context; this is a client-side UX restriction, not cryptographic access control. Telegram may show a native launch confirmation.

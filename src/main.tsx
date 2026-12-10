@@ -6,7 +6,7 @@ import './style.css';
 type Story={id:string;category:string;title:string;body:string[];kind:string};
 const stories:Story[]=raw;
 const cats:Record<string,{name:string;emoji:string;color:string}>={football:{name:'Football',emoji:'⚽',color:'#176f50'},basketball:{name:'Basketball',emoji:'🏀',color:'#a75028'},tennis:{name:'Tennis',emoji:'🎾',color:'#52782a'},motorsport:{name:'Motorsport',emoji:'🏁',color:'#455b86'},cricket:{name:'Cricket',emoji:'🏏',color:'#786230'},athletics:{name:'Athletics',emoji:'🏃',color:'#75528c'},volleyball:{name:'Volleyball',emoji:'🏐',color:'#356985'},rugby:{name:'Rugby',emoji:'🏉',color:'#875943'}};
-type Tab='home'|'explore'|'saved';type Telegram={ready?:()=>void;expand?:()=>void;BackButton?:{show:()=>void;hide:()=>void;onClick:(f:()=>void)=>void;offClick:(f:()=>void)=>void}};
+type Tab='home'|'explore'|'saved';type Telegram={initData?:string;platform?:string;ready?:()=>void;expand?:()=>void;BackButton?:{show:()=>void;hide:()=>void;onClick:(f:()=>void)=>void;offClick:(f:()=>void)=>void}};
 const tg=(window as unknown as {Telegram?:{WebApp?:Telegram}}).Telegram?.WebApp;
 function shuffle<T>(a:T[]){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function getSaved():string[]{try{const a=JSON.parse(localStorage.getItem('sportpulse-saved-v1')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return[]}}
@@ -30,4 +30,5 @@ return <div className="app"><header><button className="brand" onClick={()=>go('h
 {filtered.length?filtered.map((s,i)=>storyCard(s,tab==='home'&&i===0&&!query)): <div className="empty"><BookOpen size={28}/><p>{tab==='saved'&&!saved.length?'Save stories to build your reading list.':'No stories match your search.'}</p><button className="secondary" onClick={()=>go('home')}>Explore stories</button></div>}
 <p className="footer">Original evergreen sports features. Not a live news or scores service.</p></>}
 </main><nav>{([{id:'home',label:'Home',Icon:Home},{id:'explore',label:'Explore',Icon:Compass},{id:'saved',label:'Saved',Icon:Bookmark}] as const).map(({id,label,Icon})=><button key={id} className={tab===id?'active':''} onClick={()=>go(id)}><Icon size={23}/><span>{label}</span></button>)}</nav></div>}
-createRoot(document.getElementById('root')!).render(<App/>);
+function TelegramLanding(){return <div className="app"><main style={{minHeight:'100dvh',display:'grid',placeItems:'center'}}><div className="intro" style={{maxWidth:420,textAlign:'center'}}><span className="logo" style={{margin:'0 auto 20px'}}><Activity size={25}/></span><span className="eyebrow">SPORTPULSE · TELEGRAM MINI APP</span><h1>Open in <span className="accent">Telegram.</span></h1><p>Read sports features, explore eight sports and save your favorite stories inside Telegram. No bot chat or start command required once the Main Mini App is enabled.</p><a className="primary" href="https://t.me/Pulsesport_news_bot?startapp=home&mode=fullscreen">Open SportPulse in Telegram</a></div></main></div>}
+createRoot(document.getElementById('root')!).render(tg?.initData?.trim()?<App/>:<TelegramLanding/>);
