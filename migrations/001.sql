@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS users(id bigint PRIMARY KEY, name text NOT NULL, photo text, username text, created_at timestamptz DEFAULT now(), last_seen timestamptz DEFAULT now(), blocked boolean DEFAULT false);
+CREATE TABLE IF NOT EXISTS administrators(user_id bigint PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS categories(id text PRIMARY KEY, name text NOT NULL, enabled boolean DEFAULT true);
+INSERT INTO categories(id,name) VALUES ('football','Football'),('basketball','Basketball'),('tennis','Tennis'),('f1','Formula 1'),('boxing','Boxing'),('mma','MMA & UFC'),('cricket','Cricket'),('nfl','American football') ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS news_sources(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL, url text UNIQUE NOT NULL, category text REFERENCES categories(id), enabled boolean DEFAULT false, allow_summary boolean DEFAULT false, allow_image boolean DEFAULT false, last_success timestamptz, last_error text);
+CREATE TABLE IF NOT EXISTS articles(id text PRIMARY KEY, title text NOT NULL, summary text DEFAULT '', url text UNIQUE NOT NULL, image text, publisher text NOT NULL, category text NOT NULL REFERENCES categories(id), published_at timestamptz NOT NULL, featured boolean DEFAULT false, source_id bigint REFERENCES news_sources(id) ON DELETE SET NULL, title_key text UNIQUE);
+CREATE INDEX IF NOT EXISTS article_date_idx ON articles(published_at DESC);
+CREATE INDEX IF NOT EXISTS article_category_idx ON articles(category,published_at DESC);
+CREATE TABLE IF NOT EXISTS leagues(id bigint PRIMARY KEY,name text NOT NULL, logo text);
+CREATE TABLE IF NOT EXISTS teams(id bigint PRIMARY KEY,name text NOT NULL,logo text);
+CREATE TABLE IF NOT EXISTS matches(id bigint PRIMARY KEY,league_id bigint REFERENCES leagues(id),home_id bigint REFERENCES teams(id),away_id bigint REFERENCES teams(id),kickoff timestamptz,status text,data jsonb NOT NULL,updated_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS preferences(user_id bigint PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, sports text[] DEFAULT '{}', teams bigint[] DEFAULT '{}', leagues bigint[] DEFAULT '{}', theme text DEFAULT 'system', language text DEFAULT 'en', notifications boolean DEFAULT false);
+CREATE TABLE IF NOT EXISTS saved_articles(user_id bigint REFERENCES users(id) ON DELETE CASCADE,article_id text REFERENCES articles(id) ON DELETE CASCADE,created_at timestamptz DEFAULT now(),PRIMARY KEY(user_id,article_id));
+CREATE TABLE IF NOT EXISTS analytics(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,user_id bigint REFERENCES users(id) ON DELETE CASCADE,article_id text REFERENCES articles(id) ON DELETE CASCADE,kind text NOT NULL,created_at timestamptz DEFAULT now());
+CREATE INDEX IF NOT EXISTS analytics_user_date ON analytics(user_id,created_at DESC);
+CREATE TABLE IF NOT EXISTS broadcasts(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,body text NOT NULL, created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS notifications(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,user_id bigint REFERENCES users(id) ON DELETE CASCADE,broadcast_id bigint REFERENCES broadcasts(id) ON DELETE CASCADE,status text DEFAULT 'pending',created_at timestamptz DEFAULT now(),UNIQUE(user_id,broadcast_id));
+CREATE TABLE IF NOT EXISTS settings(key text PRIMARY KEY,value jsonb NOT NULL);
